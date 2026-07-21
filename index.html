@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestão de Alunos</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Gestão de Alunos</h1>
+
+        <div class="card">
+            <h2>Dados do Aluno</h2>
+            <form id="student-form">
+                <input type="hidden" id="doc-id">
+
+                <div class="grid-form">
+                    <div class="form-group">
+                        <label for="ra">RA do Aluno</label>
+                        <input type="text" id="ra" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="nome">Nome do Aluno</label>
+                        <input type="text" id="nome" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="materia">Matéria</label>
+                        <input type="text" id="materia" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="nota">Nota</label>
+                        <input type="number" id="nota" step="0.1" min="0" max="10" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="media">Média Final</label>
+                        <input type="number" id="media" step="0.1" min="0" max="10" required>
+                    </div>
+                </div>
+
+                <div class="media-section">
+                    <div class="media-block">
+                        <label for="file-input">Upload de Foto</label>
+                        <div class="media-preview-box">
+                            <input type="file" id="file-input" accept="image/*">
+                        </div>
+                    </div>
+
+                    <div class="media-block">
+                        <label>Câmera ao Vivo</label>
+                        <video id="video" autoplay playsinline></video>
+                        <button type="button" id="btn-capture" class="btn-secondary btn-sm">Tirar Foto</button>
+                    </div>
+
+                    <div class="media-block">
+                        <label>Pré-visualização</label>
+                        <img id="photo-preview"
+                            src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='120' viewBox='0 0 160 120'><rect width='100%' height='100%' fill='%23e2e8f0'/><text x='50%' y='50%' font-family='sans-serif' font-size='14' fill='%2364748b' text-anchor='middle' dy='.3em'>Sem Foto</text></svg>"
+                            alt="Preview">
+                        <canvas id="canvas" class="hidden"></canvas>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button type="submit" id="btn-cadastrar" class="btn-primary">Cadastrar</button>
+                    <button type="button" id="btn-alterar" class="btn-warning">Alterar</button>
+                    <button type="button" id="btn-deletar" class="btn-danger">Deletar</button>
+                    <button type="button" id="btn-consultar" class="btn-secondary">Consultar por RA</button>
+                    <button type="reset" id="btn-limpar" class="btn-secondary">Limpar Form</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>Relatórios</h2>
+            <div class="btn-group">
+                <button id="btn-relatorio-geral" class="btn-primary">Relatório Geral</button>
+            </div>
+
+            <div id="report-output">
+                <table id="students-table">
+                    <thead>
+                        <tr>
+                            <th>Foto</th>
+                            <th>RA</th>
+                            <th>Nome</th>
+                            <th>Matéria</th>
+                            <th>Nota</th>
+                            <th>Média Final</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="./js/app.js"></script>
+</body>
+
+</html>
